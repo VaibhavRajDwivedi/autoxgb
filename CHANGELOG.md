@@ -159,6 +159,8 @@ package and the command stay `autoxgb`.
 ### Fixed
 - `AutoTemporalFeatures.transform` always creates the 7/14/30 EMA columns, so a
   short scoring batch has the same feature columns as training (#232).
+- `TemporalMetrics.mape` now emits a `UserWarning` naming how many rows with
+  `y_true == 0` were excluded, so a poor forecast no longer scores 0% silently (#230).
 - `AutoLagSelector` interpolates interior gaps and trims missing values at the edges
   before computing ACF/PACF, so missing observations no longer shift the seasonal
   correlation (#224).
